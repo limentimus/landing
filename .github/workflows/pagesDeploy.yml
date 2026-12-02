@@ -21,6 +21,10 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             docsite/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build website
         env:
           RY_ANALYTICS: ${{ vars.RY_ANALYTICS }}
