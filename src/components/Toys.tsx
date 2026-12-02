@@ -30,6 +30,7 @@ import {
   SiGithub,
   SiNginxproxymanager,
   SiPatreon,
+  SiBluesky,
   SiTraefikproxy,
 } from "react-icons/si";
 
@@ -646,8 +647,8 @@ export function UserToy() {
             Linked accounts
           </Text>
           {[
-            { icon: SiGithub, name: "GitHub", handle: "@alex" },
-            { icon: SiPatreon, name: "Patreon", handle: "Alex R." },
+            { icon: SiGithub, name: "GitHub", handle: "@ethansh" },
+            { icon: SiBluesky, name: "Bluesky", handle: "Jerry C." },
           ].map((a) => (
             <Flex
               key={a.name}
