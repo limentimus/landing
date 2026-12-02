@@ -103,7 +103,7 @@ export function GatewayFlow() {
         viewBox="0 0 640 420"
         width="100%"
         role="img"
-        aria-label="Three requests reach your reverse proxy. The proxy asks Limentinus about each API key. Two valid keys are passed on to git.example.com and ollama.example.com. A request without a valid key is refused with 401 and never reaches a service."
+        aria-label="Three requests reach your reverse proxy. The proxy asks Limentinus about each API key. Two valid keys are passed on to git.foo.com and ollama.foo.com. A request without a valid key is refused with 401 and never reaches a service."
         style={{ display: "block" }}
       >
         {EDGES.map((d) => (

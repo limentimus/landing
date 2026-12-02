@@ -51,7 +51,7 @@ import { GatewayFlow } from "./GatewayFlow";
 import { ConnectionToy, ProfileToy, ServiceToy, ThresholdToy, UserToy } from "./Toys";
 
 // Placeholders until the real sites exist.
-const DOCS_URL = "https://docs.example.com/limentinus";
+const DOCS_URL = "https://docs.foo.com/limentinus";
 const GITHUB_URL = "https://github.com/example/limentinus";
 
 function Logo() {

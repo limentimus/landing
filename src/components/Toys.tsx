@@ -145,7 +145,7 @@ export function ConnectionToy() {
   };
 
   return (
-    <Frame url="portal.example.com/app/admin/connections">
+    <Frame url="portal.foo.com/app/admin/connections">
       <Stack gap="5">
         <HStack gap="2">
           <SiGithub size="20" />
@@ -153,7 +153,7 @@ export function ConnectionToy() {
             GitHub
           </Text>
         </HStack>
-        <CopyField label="Redirect URL" value="https://portal.example.com/api/auth/callback/github" />
+        <CopyField label="Redirect URL" value="https://portal.foo.com/api/auth/callback/github" />
         <Field.Root required>
           <Field.Label>
             Client ID <Field.RequiredIndicator />
@@ -238,7 +238,7 @@ export function ProfileToy() {
   const available = GITHUB_PROVERS.filter((p) => !ids.includes(p.id));
 
   return (
-    <Frame url="portal.example.com/app/admin/reputation">
+    <Frame url="portal.foo.com/app/admin/reputation">
       <Card.Root size="sm" variant="subtle" bg="bg.muted">
         <Card.Header>
           <Card.Title textStyle="md" display="flex" alignItems="center" gap="2">
@@ -373,7 +373,7 @@ export function ThresholdToy() {
   const trusted = missing.length === 0 && accounts.length > 0;
 
   return (
-    <Frame url="portal.example.com/app/admin/reputation">
+    <Frame url="portal.foo.com/app/admin/reputation">
       <Stack gap="6">
         <Stack gap="3">
           <Text fontWeight="semibold" color="fg.strong">
@@ -548,14 +548,14 @@ const PROXIES = [
 
 export function ServiceToy() {
   const [name, setName] = useState("Ollama");
-  const [hostname, setHostname] = useState("ollama.example.com");
+  const [hostname, setHostname] = useState("ollama.foo.com");
   const [enabled, setEnabled] = useState(true);
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-service";
-  const host = hostname.trim() || "api.example.com";
+  const host = hostname.trim() || "api.foo.com";
 
   return (
     <Stack gap="4">
-      <Frame url="portal.example.com/app/admin/services">
+      <Frame url="portal.foo.com/app/admin/services">
         <Stack gap="4">
           <Text fontWeight="semibold" color="fg.strong">
             Add service
@@ -572,7 +572,7 @@ export function ServiceToy() {
                 maxLength={80}
                 fontFamily="mono"
                 textStyle="sm"
-                placeholder="api.example.com"
+                placeholder="api.foo.com"
                 onChange={(e) => setHostname(e.currentTarget.value)}
               />
             </Field.Root>
@@ -635,12 +635,12 @@ const DEMO_KEY = "lim_7Qm2vX9pTa4KcR8dLw3NfE6hJyB1";
 
 export function UserToy() {
   const [created, setCreated] = useState(false);
-  const curl = `curl https://ollama.example.com/api/tags \\
+  const curl = `curl https://ollama.foo.com/api/tags \\
   -H "Authorization: Bearer ${DEMO_KEY}"`;
 
   return (
     <Stack gap="4">
-      <Frame url="portal.example.com/app/connections">
+      <Frame url="portal.foo.com/app/connections">
         <Stack gap="3">
           <Text fontWeight="semibold" color="fg.strong">
             Linked accounts
@@ -677,7 +677,7 @@ export function UserToy() {
         </Stack>
       </Frame>
 
-      <Frame url="portal.example.com/app/keys">
+      <Frame url="portal.foo.com/app/keys">
         {created ? (
           <Stack gap="4">
             <Alert.Root status="success" variant="subtle">
