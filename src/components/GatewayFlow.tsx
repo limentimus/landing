@@ -103,7 +103,7 @@ export function GatewayFlow() {
         viewBox="0 0 640 420"
         width="100%"
         role="img"
-        aria-label="Three requests reach your reverse proxy. The proxy asks Limentinus about each API key. Two valid keys are passed on to git.foo.com and ollama.foo.com. A request without a valid key is refused with 401 and never reaches a service."
+        aria-label="Three requests reach your reverse proxy. The proxy asks Limentinus about each API key. Two valid keys are passed on to git.foo.com and mb.foo.com. A request without a valid key is refused with 401 and never reaches a service."
         style={{ display: "block" }}
       >
         {EDGES.map((d) => (
@@ -111,13 +111,13 @@ export function GatewayFlow() {
         ))}
 
         <Client y={90} name="alex" note="key for git" />
-        <Client y={210} name="sam" note="key for ollama" />
+        <Client y={210} name="sam" note="key for musicbrainz" />
         <Client y={330} name="unknown" note="no valid key" />
 
         <Node x={230} y={180} w={140} title="Reverse proxy" sub="" />
         <Node x={230} y={320} w={140} title="Limentinus" sub="" accent />
         <Node x={470} y={60} w={150} title="git.foo.com" sub="Forgejo" />
-        <Node x={470} y={180} w={150} title="ollama.foo.com" sub="Ollama API" />
+        <Node x={470} y={180} w={150} title="mb.foo.com" sub="Musicbrainz API" />
 
         <text x={276} y={285} textAnchor="end" fill="#737884" fontSize="11">
           ask

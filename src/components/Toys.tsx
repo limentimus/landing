@@ -548,8 +548,8 @@ const PROXIES = [
 ];
 
 export function ServiceToy() {
-  const [name, setName] = useState("Ollama");
-  const [hostname, setHostname] = useState("ollama.foo.com");
+  const [name, setName] = useState("Musicbrainz");
+  const [hostname, setHostname] = useState("mb.foo.com");
   const [enabled, setEnabled] = useState(true);
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-service";
   const host = hostname.trim() || "api.foo.com";
@@ -636,7 +636,7 @@ const DEMO_KEY = "lim_7Qm2vX9pTa4KcR8dLw3NfE6hJyB1";
 
 export function UserToy() {
   const [created, setCreated] = useState(false);
-  const curl = `curl https://ollama.foo.com/api/tags \\
+  const curl = `curl https://mb.foo.com/api/tags \\
   -H "Authorization: Bearer ${DEMO_KEY}"`;
 
   return (
@@ -673,7 +673,7 @@ export function UserToy() {
             </Flex>
           ))}
           <Text textStyle="sm" color="green.300">
-            You have access to Ollama.
+            You have access to Musicbrainz.
           </Text>
         </Stack>
       </Frame>
@@ -684,7 +684,7 @@ export function UserToy() {
             <Alert.Root status="success" variant="subtle">
               <Alert.Indicator />
               <Alert.Content gap="2">
-                <Alert.Title>Key for Ollama created. Copy it now; you won't see it again.</Alert.Title>
+                <Alert.Title>Key for Musicbrainz created. Copy it now; you won't see it again.</Alert.Title>
                 <Alert.Description>
                   <HStack gap="2" mt="1">
                     <Code px="2" py="1" wordBreak="break-all">
@@ -701,7 +701,7 @@ export function UserToy() {
               </Alert.Content>
             </Alert.Root>
             <Text textStyle="sm" color="fg.muted">
-              Send it with each request. Your proxy checks it before Ollama ever sees the request.
+              Send it with each request. Your proxy checks it before Musicbrainz ever sees the request.
             </Text>
             <CodeBlock label="curl example" code={curl} />
           </Stack>
@@ -720,8 +720,8 @@ export function UserToy() {
                 <Field.Root>
                   <Field.Label>Service</Field.Label>
                   <NativeSelect.Root>
-                    <NativeSelect.Field defaultValue="ollama">
-                      <option value="ollama">Ollama</option>
+                    <NativeSelect.Field defaultValue="musicbrainz">
+                      <option value="musicbrainz">Musicbrainz</option>
                     </NativeSelect.Field>
                     <NativeSelect.Indicator />
                   </NativeSelect.Root>
