@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   ChakraProvider,
+  Collapsible,
   Container,
   Flex,
   Grid,
@@ -11,6 +12,9 @@ import {
   HStack,
   Link,
   Stack,
+  Tabs,
+  List,
+  Span,
   Text,
 } from "@chakra-ui/react";
 import type { ReactNode } from "react";
@@ -18,6 +22,7 @@ import type { IconType } from "react-icons";
 import {
   LuBookOpen,
   LuCheck,
+  LuChevronDown,
   LuEyeOff,
   LuGauge,
   LuMapPin,
@@ -520,10 +525,127 @@ function WhyUse() {
             </Box>
           ))}
         </Grid>
+        <Collapsible.Root mt={{ base: 14, md: 20 }}>
+          <Collapsible.Trigger asChild>
+            <Button variant="solid" size="lg">
+              Show me some use cases...
+              <Collapsible.Indicator transition="transform 0.2s" _open={{ transform: "rotate(180deg)" }}>
+                <LuChevronDown />
+              </Collapsible.Indicator>
+            </Button>
+          </Collapsible.Trigger>
+          <Collapsible.Content pt="6">
+          <Stack my="4">
+
+            <Text>In all of the use cases below the assumptions are:</Text>
+            <List.Root ps="5">
+              <List.Item>your software is run <i>by your users</i></List.Item>
+              <List.Item>you don't already have some form of centralized user management</List.Item>
+            </List.Root>
+            </Stack>
+            <Tabs.Root defaultValue={USE_CASES[0].title} variant="line">
+              <Tabs.List>
+                {USE_CASES.map((useCase) => (
+                  <Tabs.Trigger key={useCase.title} value={useCase.title}>
+                    {useCase.title}
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+              {USE_CASES.map((useCase) => (
+                <Tabs.Content key={useCase.title} value={useCase.title} color="fg" lineHeight="1.7">
+                  {useCase.content}
+                </Tabs.Content>
+              ))}
+            </Tabs.Root>
+          </Collapsible.Content>
+        </Collapsible.Root>
       </Container>
     </Box>
   );
 }
+
+const USE_CASES: { title: string; content: ReactNode }[] = [
+  { title: "Canary Service for Testers", content: (
+    <Stack>
+      <Box>You have developed a new, centralized service that has an API that augments your existing product.</Box>
+      <Box>You may want to deploy this as a production-grade service in the future but right now you just want to see if it's even useful for your users, or what the workload on your hardware looks like in real-life conditions.{" "}
+        The easiest way to do this is just to deploy it in your homelab and make it accessible via reverse proxy at <pre>cool.foo.app</pre>
+      </Box>
+      <Box>You have a Discord server for your app with many active users who are willing to help test your new API but you are at an impass as to how to give them access...</Box>
+      <List.Root ps="5">
+        <List.Item>you could just deploy it to some subdomain on a wildcard cert and hope no one notices</List.Item>
+        <List.Item>or you could use your existing authentik idP instance...but that's really just for you and your friends who use jellyfin</List.Item>
+        <List.Item>another option could be creating a handful of fixed API keys and hardcoding them into a middleware for your reverse proxy. But then what if they are leaked? And you'd need to keep track of these later too.</List.Item>
+      </List.Root>
+      <Span
+        mt="3"
+        rounded="2xl"
+        bg="bg.emphasized"
+        p={{ base: 2, md: 3 }}
+      >
+        <strong>Using Limentinus:</strong>
+
+        <List.Root ps="5">
+          <List.Item>Create a Discord OAuth app and set up Discord as a <strong>Connection</strong></List.Item>
+          <List.Item><Box>Add a new <strong>Requirement Profile</strong> for Discord</Box>
+            <List.Root ps="5">
+              <List.Item>Require your discord Server by id - users must be a part of your server</List.Item>
+              <List.Item><Box>Require the <Text fontFamily="mono" display="inline">Testing</Text> role by id - users must have the role <Text fontFamily="mono" display="inline">Testing</Text></Box></List.Item>
+            </List.Root>
+          </List.Item>
+          <List.Item>Add a new <strong>Service</strong> with the hostname <Text fontFamily="mono" display="inline">cool.foo.app</Text>, then configure your reverse proxy to use Limentius for forward auth</List.Item>
+        </List.Root>
+        <Stack mt="2">
+          <Box>Now your users in the <Text fontFamily="mono" display="inline">Testing</Text> role can signup, connect to Discord, create their own API keys, and access your canary API without any management or intervention from you.</Box>
+          <Box>All you need to do is tell them to sign up on your Limentinus instance and point them to the API subomain endpoint.</Box>
+        </Stack>
+      </Span>
+    </Stack>
+  ) },
+    { title: "Perkful API", content: (
+    <Stack>
+      <Box>Your app can provide some feature that is resource intensive (like, AI inference, image generation/detection, etc...) or requires some paid-API usage.</Box>
+      <Box>This feature is not gated but there are many users who don't have the hardware to run it, or the paid-API usage is prohibitively expensive for one user but economical for many when the cost is spread out.</Box>
+      <Box>You want to provide access to this feature for users that can't run it themselves but offering it as a free, open API would lead to abuse and you'd be losing money.</Box>
+      <List.Root ps="5">
+        <List.Item>the API implementation is simple, it doesn't make sense to build a whole user management back/frontend just to enable users to get authentication to this thing</List.Item>
+        <List.Item>and you already have users who are sponsoring/donating to your project and you want to give back to them for their financial support.
+            <List.Root ps="5">
+              <List.Item>But you accept donations from many locations! Github Sponsors, OpenCollective, and Patreon</List.Item>
+              <List.Item>It might be doable to connect <i>one</i> of these through a thin wrapper, but all of them?</List.Item>
+            </List.Root>
+        </List.Item>
+      </List.Root>
+      <Span
+        mt="3"
+        rounded="2xl"
+        bg="bg.emphasized"
+        p={{ base: 2, md: 3 }}
+      >
+        <strong>Using Limentinus:</strong>
+
+        <List.Root ps="5">
+          <List.Item>Create OAuth apps and <strong>Connections</strong> for each provider: Github, OpenCollective, Patreon </List.Item>
+          <List.Item><Box>Add a new <strong>Requirement Profile</strong> on each:</Box>
+            <List.Root ps="5">
+              <List.Item>Add a requirement to be <strong>currently backing</strong> your project by name</List.Item>
+              <List.Item>Set each profile to <strong>1 strong point</strong></List.Item>
+            </List.Root>
+          </List.Item>
+          <List.Item>Add a new <strong>Service</strong> with the hostname of your feature's API then configure your reverse proxy to use Limentius for forward auth.
+            <List.Root ps="5">
+              <List.Item>Set the Service point requirements to <strong>1 strong point</strong></List.Item>
+            </List.Root>
+          </List.Item>
+        </List.Root>
+        <Stack mt="2">
+          <Box>Now, users who backs your project on <i>any</i> of these services can signup, connect to that Service, create their own API keys, and access your perkful API without any management or intervention from you.</Box>
+          <Box>All you need to do is tell them to sign up on your Limentinus instance and point them to the API subomain endpoint.</Box>
+        </Stack>
+      </Span>
+    </Stack>
+  ) },
+];
 
 const FAQ: { question: ReactNode; answer: ReactNode }[] = [
   { question: "Should I use this over APISIX?", answer: (
