@@ -552,7 +552,7 @@ function WhyUse() {
                 ))}
               </Tabs.List>
               {USE_CASES.map((useCase) => (
-                <Tabs.Content key={useCase.title} value={useCase.title} color="fg" lineHeight="1.7">
+                <Tabs.Content key={useCase.title} value={useCase.title} color="fg" lineHeight="1.7" p={{ base: 5, md: 7 }}>
                   {useCase.content}
                 </Tabs.Content>
               ))}
@@ -578,7 +578,7 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
         mt="3"
         rounded="2xl"
         bg="bg.emphasized"
-        p={{ base: 2, md: 3 }}
+        p={{ base: 3, md: 5 }}
       >
         <strong>Using Limentinus:</strong>
 
@@ -610,7 +610,7 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
         mt="3"
         rounded="2xl"
         bg="bg.emphasized"
-        p={{ base: 2, md: 3 }}
+        p={{ base: 3, md: 5 }}
       >
         <strong>Using Limentinus:</strong>
 
@@ -636,7 +636,7 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
         mt="3"
         rounded="2xl"
         bg="bg.emphasized"
-        p={{ base: 2, md: 3 }}
+        p={{ base: 3, md: 5 }}
       >
         <strong>Using Limentinus:</strong>
 
