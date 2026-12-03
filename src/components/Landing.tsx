@@ -567,15 +567,12 @@ function WhyUse() {
 const USE_CASES: { title: string; content: ReactNode }[] = [
   { title: "Canary Service for Testers", content: (
     <Stack>
-      <Box>You have developed a new, centralized service that has an API that augments your existing product.</Box>
-      <Box>You may want to deploy this as a production-grade service in the future but right now you just want to see if it's even useful for your users, or what the workload on your hardware looks like in real-life conditions.{" "}
-        The easiest way to do this is just to deploy it in your homelab and make it accessible via reverse proxy at <pre>cool.foo.app</pre>
-      </Box>
-      <Box>You have a Discord server for your app with many active users who are willing to help test your new API but you are at an impass as to how to give them access...</Box>
+      <Box>You built a new API that extends your product. Before paying for production hosting, you want to know if users find it useful and how it handles real load. So you host it in your homelab at <Text fontFamily="mono" display="inline">cool.foo.app</Text>.</Box>
+      <Box>Your app's Discord server has plenty of users eager to test it. But how do you give them access?</Box>
       <List.Root ps="5">
-        <List.Item>you could just deploy it to some subdomain on a wildcard cert and hope no one notices</List.Item>
-        <List.Item>or you could use your existing authentik idP instance...but that's really just for you and your friends who use jellyfin</List.Item>
-        <List.Item>another option could be creating a handful of fixed API keys and hardcoding them into a middleware for your reverse proxy. But then what if they are leaked? And you'd need to keep track of these later too.</List.Item>
+        <List.Item>put it on an obscure subdomain and hope no one finds it?</List.Item>
+        <List.Item>add them to your authentik instance? That's for you and your Jellyfin friends.</List.Item>
+        <List.Item>hardcode a few API keys in reverse proxy middleware? Then track them forever and hope they never leak.</List.Item>
       </List.Root>
       <Span
         mt="3"
@@ -586,35 +583,28 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
         <strong>Using Limentinus:</strong>
 
         <List.Root ps="5">
-          <List.Item>Create a Discord OAuth app and set up Discord as a <strong>Connection</strong></List.Item>
-          <List.Item><Box>Add a new <strong>Requirement Profile</strong> for Discord</Box>
+          <List.Item>Create a Discord OAuth app and add Discord as a <strong>Connection</strong></List.Item>
+          <List.Item><Box>Add a Discord <strong>Requirement Profile</strong> where users must:</Box>
             <List.Root ps="5">
-              <List.Item>Require your discord Server by id - users must be a part of your server</List.Item>
-              <List.Item><Box>Require the <Text fontFamily="mono" display="inline">Testing</Text> role by id - users must have the role <Text fontFamily="mono" display="inline">Testing</Text></Box></List.Item>
+              <List.Item>be in your Discord server</List.Item>
+              <List.Item><Box>have the <Text fontFamily="mono" display="inline">Testing</Text> role</Box></List.Item>
             </List.Root>
           </List.Item>
-          <List.Item>Add a new <strong>Service</strong> with the hostname <Text fontFamily="mono" display="inline">cool.foo.app</Text>, then configure your reverse proxy to use Limentius for forward auth</List.Item>
+          <List.Item>Add a <strong>Service</strong> for <Text fontFamily="mono" display="inline">cool.foo.app</Text> and use Limentinus as your reverse proxy's forward auth</List.Item>
         </List.Root>
         <Stack mt="2">
-          <Box>Now your users in the <Text fontFamily="mono" display="inline">Testing</Text> role can signup, connect to Discord, create their own API keys, and access your canary API without any management or intervention from you.</Box>
-          <Box>All you need to do is tell them to sign up on your Limentinus instance and point them to the API subomain endpoint.</Box>
+          <Box>Now testers sign up, connect Discord, create their own API keys and use your canary API. You only share the sign-up link and the endpoint.</Box>
         </Stack>
       </Span>
     </Stack>
   ) },
     { title: "Perkful API", content: (
     <Stack>
-      <Box>Your app can provide some feature that is resource intensive (like, AI inference, image generation/detection, etc...) or requires some paid-API usage.</Box>
-      <Box>This feature is not gated but there are many users who don't have the hardware to run it, or the paid-API usage is prohibitively expensive for one user but economical for many when the cost is spread out.</Box>
-      <Box>You want to provide access to this feature for users that can't run it themselves but offering it as a free, open API would lead to abuse and you'd be losing money.</Box>
+      <Box>Your app has an expensive feature: AI inference, image generation, or a paid third-party API. Many users lack the hardware to run it, or the cost is too high for one person but cheap when shared.</Box>
+      <Box>You want to host it for them, but a free, open API would get abused and cost you money.</Box>
       <List.Root ps="5">
-        <List.Item>the API implementation is simple, it doesn't make sense to build a whole user management back/frontend just to enable users to get authentication to this thing</List.Item>
-        <List.Item>and you already have users who are sponsoring/donating to your project and you want to give back to them for their financial support.
-            <List.Root ps="5">
-              <List.Item>But you accept donations from many locations! Github Sponsors, OpenCollective, and Patreon</List.Item>
-              <List.Item>It might be doable to connect <i>one</i> of these through a thin wrapper, but all of them?</List.Item>
-            </List.Root>
-        </List.Item>
+        <List.Item>the API is simple. Building a whole user management back/frontend just for auth is overkill.</List.Item>
+        <List.Item>you'd like to reward your sponsors with access. But they donate through Github Sponsors, OpenCollective <i>and</i> Patreon. Wiring up <i>one</i> is doable, but all three?</List.Item>
       </List.Root>
       <Span
         mt="3"
@@ -625,33 +615,22 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
         <strong>Using Limentinus:</strong>
 
         <List.Root ps="5">
-          <List.Item>Create OAuth apps and <strong>Connections</strong> for each provider: Github, OpenCollective, Patreon </List.Item>
-          <List.Item><Box>Add a new <strong>Requirement Profile</strong> on each:</Box>
-            <List.Root ps="5">
-              <List.Item>Add a requirement to be <strong>currently backing</strong> your project by name</List.Item>
-              <List.Item>Set each profile to <strong>1 strong point</strong></List.Item>
-            </List.Root>
-          </List.Item>
-          <List.Item>Add a new <strong>Service</strong> with the hostname of your feature's API then configure your reverse proxy to use Limentius for forward auth.
-            <List.Root ps="5">
-              <List.Item>Set the Service point requirements to <strong>1 strong point</strong></List.Item>
-            </List.Root>
-          </List.Item>
+          <List.Item>Create OAuth apps and add Github, OpenCollective and Patreon as <strong>Connections</strong></List.Item>
+          <List.Item>Add a <strong>Requirement Profile</strong> for each: users must be <strong>currently backing</strong> your project, worth <strong>1 strong point</strong></List.Item>
+          <List.Item>Add a <strong>Service</strong> for your feature's API that requires <strong>1 strong point</strong>, and use Limentinus as your reverse proxy's forward auth</List.Item>
         </List.Root>
         <Stack mt="2">
-          <Box>Now, users who backs your project on <i>any</i> of these services can signup, connect to that Service, create their own API keys, and access your perkful API without any management or intervention from you.</Box>
-          <Box>All you need to do is tell them to sign up on your Limentinus instance and point them to the API subomain endpoint.</Box>
+          <Box>Now anyone backing you on <i>any</i> platform can sign up, create their own API keys and use the feature. You manage nothing.</Box>
         </Stack>
       </Span>
     </Stack>
   ) },
   { title: "Trusted Open API", content: (
     <Stack>
-      <Box>You want to provide open access to some community resource/API, like a <Link href="https://musicbrainz.org/">Musicbrainz</Link> mirror.</Box>
-      <Box>But you don't want bots and scrapers taking advantage of your generosity; this resources is for <i>real</i> people in your community.</Box>
+      <Box>You want to give your community open access to a resource, like a <Link href="https://musicbrainz.org/">Musicbrainz</Link> mirror. But it's for <i>real</i> people, not bots and scrapers.</Box>
       <List.Root ps="5">
-        <List.Item>building an entire user management solution to provide gated access isn't feasible, you're just one person trying to give back in your spare time</List.Item>
-        <List.Item>using an out-of-the-box solution might work but you don't want to spend all your time approving and scrutinizing new users</List.Item>
+        <List.Item>you're one person giving back in your spare time. Building user management isn't feasible.</List.Item>
+        <List.Item>an out-of-the-box solution might work, but you don't want to spend your time vetting every new user.</List.Item>
       </List.Root>
       <Span
         mt="3"
@@ -662,27 +641,14 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
         <strong>Using Limentinus:</strong>
 
         <List.Root ps="5">
-          <List.Item>Create OAuth apps for providers you can use for <strong>weak</strong> signals of trust and add them as <strong>Connections</strong>: Github, Gitlab, Codeberg</List.Item>
-          <List.Item><Box>Add a new <strong>Requirement Profile</strong> on each of these:</Box>
-            <List.Root ps="5">
-              <List.Item>Add a requirement the account must be at least <strong>two years old</strong></List.Item>
-            </List.Root>
-          </List.Item>
-          <List.Item>Create OAuth apps for providers you can use for <strong>strong</strong> signals of trust: OpenCollective (and Github already exists)</List.Item>
-           <List.Item><Box>Add a new <strong>Requirement Profile</strong> on each of these:</Box>
-            <List.Root ps="5">
-              <List.Item>Add a requirement the account must have <strong>ever backed</strong> (financially) <i>someone.</i></List.Item>
-            </List.Root>
-          </List.Item>
-          <List.Item>Add a new <strong>Service</strong> with the hostname of your feature's API then configure your reverse proxy to use Limentius for forward auth.
-            <List.Root ps="5">
-              <List.Item>Set the Service point requirements to <strong>2 weaks points</strong></List.Item>
-              <List.Item>Set the Service point requirements to <strong>1 strong point</strong></List.Item>
-            </List.Root>
-          </List.Item>
+          <List.Item>Add Github, Gitlab and Codeberg as <strong>Connections</strong>, with a <strong>weak</strong> <strong>Requirement Profile</strong> on each: account at least <strong>two years old</strong></List.Item>
+          <List.Item>Add OpenCollective as a <strong>Connection</strong>, and give it and Github a <strong>strong</strong> <strong>Requirement Profile</strong>: account has <strong>ever backed</strong> <i>someone</i> financially</List.Item>
+          <List.Item>Add a <strong>Service</strong> for your API that requires <strong>2 weak points</strong> and <strong>1 strong point</strong>, and use Limentinus as your reverse proxy's forward auth</List.Item>
         </List.Root>
         <Stack mt="2">
-          <Box>To be trusted a user must now have two, two-year-old accounts at a well-known code forge <strong>and</strong> must have financially backed a Github org/user or someone on OpenCollective.</Box>
+          <Box>Now a user needs two code forge accounts at least two years old, <strong>and</strong> must have financially backed someone on Github or OpenCollective.</Box>
+          <Box>The financial signal, specifically, is a big ask for bots and scrapers. You can now be reasonbly confident a trusted user is a real person.</Box>
+          <Box>As an additional measure you could add a community-specific OIDC provider to boost the strong signal even more.</Box>
         </Stack>
       </Span>
     </Stack>
