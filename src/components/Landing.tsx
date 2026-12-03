@@ -128,10 +128,10 @@ function Hero() {
           </Heading>
           <Text textStyle="lg" color="fg.muted" maxW="52ch" lineHeight="1.7">
             <Stack>
-            <Box>Limentinus is a <i>self-hosted</i> access portal and API gateway that sits beside your reverse proxy.</Box>
-            <Box>Anyone can sign up but real access is earned with reputation people <i>already have elsewhere.</i></Box>
+            <Box>Limentinus is a self-hosted, <i>self-service</i> access portal and API gateway that works with your homelab.</Box>
+            <Box>Anyone can sign up but API keys are are earned with reputation users <i>already have elsewhere.</i></Box>
             <Box>
-            Trusted users get personal API keys, and you never work through an approval queue.
+              Use Limentinus to gate your APIs with automated user trust and leverage your existing reverse proxy to route traffic.
             </Box>
             </Stack>
           </Text>
