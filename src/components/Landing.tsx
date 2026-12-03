@@ -645,6 +645,48 @@ const USE_CASES: { title: string; content: ReactNode }[] = [
       </Span>
     </Stack>
   ) },
+  { title: "Trusted Open API", content: (
+    <Stack>
+      <Box>You want to provide open access to some community resource/API, like a <Link href="https://musicbrainz.org/">Musicbrainz</Link> mirror.</Box>
+      <Box>But you don't want bots and scrapers taking advantage of your generosity; this resources is for <i>real</i> people in your community.</Box>
+      <List.Root ps="5">
+        <List.Item>building an entire user management solution to provide gated access isn't feasible, you're just one person trying to give back in your spare time</List.Item>
+        <List.Item>using an out-of-the-box solution might work but you don't want to spend all your time approving and scrutinizing new users</List.Item>
+      </List.Root>
+      <Span
+        mt="3"
+        rounded="2xl"
+        bg="bg.emphasized"
+        p={{ base: 2, md: 3 }}
+      >
+        <strong>Using Limentinus:</strong>
+
+        <List.Root ps="5">
+          <List.Item>Create OAuth apps for providers you can use for <strong>weak</strong> signals of trust and add them as <strong>Connections</strong>: Github, Gitlab, Codeberg</List.Item>
+          <List.Item><Box>Add a new <strong>Requirement Profile</strong> on each of these:</Box>
+            <List.Root ps="5">
+              <List.Item>Add a requirement the account must be at least <strong>two years old</strong></List.Item>
+            </List.Root>
+          </List.Item>
+          <List.Item>Create OAuth apps for providers you can use for <strong>strong</strong> signals of trust: OpenCollective (and Github already exists)</List.Item>
+           <List.Item><Box>Add a new <strong>Requirement Profile</strong> on each of these:</Box>
+            <List.Root ps="5">
+              <List.Item>Add a requirement the account must have <strong>ever backed</strong> (financially) <i>someone.</i></List.Item>
+            </List.Root>
+          </List.Item>
+          <List.Item>Add a new <strong>Service</strong> with the hostname of your feature's API then configure your reverse proxy to use Limentius for forward auth.
+            <List.Root ps="5">
+              <List.Item>Set the Service point requirements to <strong>2 weaks points</strong></List.Item>
+              <List.Item>Set the Service point requirements to <strong>1 strong point</strong></List.Item>
+            </List.Root>
+          </List.Item>
+        </List.Root>
+        <Stack mt="2">
+          <Box>To be trusted a user must now have two, two-year-old accounts at a well-known code forge <strong>and</strong> must have financially backed a Github org/user or someone on OpenCollective.</Box>
+        </Stack>
+      </Span>
+    </Stack>
+  ) }
 ];
 
 const FAQ: { question: ReactNode; answer: ReactNode }[] = [
