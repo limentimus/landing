@@ -33,6 +33,7 @@ import {
   LuTicket,
   LuUserCheck,
   LuX,
+  LuUsers,
 } from "react-icons/lu";
 import {
   SiBluesky,
@@ -383,8 +384,8 @@ const FEATURE_GROUPS: { title: string; items: { icon: IconType; title: string; t
       },
       {
         icon: LuGauge,
-        title: "Per-user rate limits",
-        text: "Every key's owner gets a request budget. Clients over it get 429 with a Retry-After header.",
+        title: "Granular rate limits",
+        text: "Budget requests per-user globally or per service. Clients over budget get 429 with a Retry-After header.",
       },
     ],
   },
@@ -397,9 +398,9 @@ const FEATURE_GROUPS: { title: string; items: { icon: IconType; title: string; t
         text: "Deploy with a single Docker Compose stack",
       },
       {
-        icon: LuEyeOff,
-        title: "Keys stay at the door",
-        text: "Your proxy strips API keys before requests reach a service. Services can read the user and key IDs instead.",
+        icon: LuUsers,
+        title: "Psuedo Multi Tenant",
+        text: "Group your Users into Cohorts that are limited to specific sets of Services, manually or via invite code.",
       },
       {
         icon: LuScrollText,
